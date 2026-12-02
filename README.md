@@ -1,18 +1,18 @@
 # 商品卡窄屏排版
 
-打开这一页，可以对比同一张商品卡在改前和改后的排版。改前卡片固定 960px 宽，窄屏上图片会把说明和按钮挤到预览外面，需要左右滑动才能看完。改后用弹性网格，小于 760px 时改成单列，内容会收进预览框里。
+同一盏台灯，两种排版。把窗口拉窄，点 **Before**，960px 宽的商品卡就会把说明和按钮挤出预览框。切到 **After**，当窗口宽度降到 760px 或更窄时，说明和按钮会排到图片下面。
 
 **[打开在线对比页](https://yueyue673.github.io/responsive-ticket-demo/)**
 
-也可以直接打开 `index.html`。不用安装，不用服务器，不用账号。
+下载后直接用浏览器打开 `index.html`，就能在本地试。
 
 ![改后的桌面排版](evidence/desktop-after.jpg)
 
 ## 怎么对比
 
-页面上的 **Before / After** 会切换同一张卡片的样式。Before 会在预览里横向溢出，外面的页面和切换按钮仍可正常使用。打开后默认是 After。
+页面默认显示 **After**。切到 **Before** 时，只有装不下卡片的预览框会横向滚动，切换按钮始终在原处。
 
-1. 把窗口或预览调到约 390px 宽，点 Before。状态会提示横向溢出。左右滑动预览，才能看到商品说明。
+1. 把浏览器视口调到约 390px 宽，点 Before。状态会提示横向溢出。左右滑动预览，才能看到商品说明。
 2. 再点 After。图片和说明上下排，按钮也能看见，状态提示内容已放下。预览会回到最左边。
 3. 再试试 320px、760px、768px 和桌面宽度。After 不应让页面或预览横向溢出。桌面宽度下是两列。
 4. 用 Tab、Enter、空格操作切换按钮和商品按钮。焦点有 3px 的可见描边；选中的对比按钮带 `aria-pressed`。页头有跳到对比的链接。
@@ -31,16 +31,14 @@ Enter 和空格可以切换对比，Tab 能看到 3px 焦点描边，商品按�
 
 ## 改了什么
 
-问题：商品卡写死 960px 宽。窄屏上图片把说明和按钮推到预览外面。
-
-改法：用带 `minmax(0, …)` 的弹性网格，子项加 `min-width: 0`。小于 760px 时改成单列，插画随容器缩放。
+样式里用带 `minmax(0, …)` 的弹性网格，子项加 `min-width: 0`。视口宽度不超过 760px 时改成单列，插画随容器缩放。
 
 样式和脚本都写在 `index.html` 里。没有外部字体、图片或库，也不会发网络请求。卡片里的灯、价格和尺寸是示例。
 
 <details>
 <summary>English</summary>
 
-This page compares the same product card before and after a layout fix. Before, the card is a fixed 960px wide and overflows a narrow preview. After, a fluid grid stacks the image and details below 760px.
+This page compares the same product card before and after a layout fix. Before, the card is a fixed 960px wide and overflows a narrow preview. The revised card uses a fluid grid. At viewport widths of 760px or less, the details sit below the image.
 
 Open the [live comparison](https://yueyue673.github.io/responsive-ticket-demo/) or the local `index.html`. No install or server is needed. Use the Before / After buttons, then try 320, 390, 760, 768 and 1280px widths. At a 390px viewport, Before produced a 960px-wide card inside a 333px preview; After fit without horizontal overflow.
 

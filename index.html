@@ -160,7 +160,7 @@
     <div class="study-bar">
       <div>
         <p class="kicker">同一张商品卡，两种排版</p>
-        <p class="study-title">点 Before 或 After，<span>对比同一张商品卡。</span></p>
+        <p class="study-title">把窗口拉窄，<span>试试 Before 和 After。</span></p>
       </div>
       <div class="switcher" role="group" aria-label="切换改前和改后">
         <button class="mode-button" type="button" data-mode="before" aria-pressed="false" aria-controls="product-stage">Before</button>
@@ -220,7 +220,7 @@
           <p class="item-kind">Desk lamp</p>
           <h1 id="product-title">Arc task light</h1>
           <p class="price"><strong>$68</strong><span>Example price</span></p>
-          <p class="description">A soft curve, a warm finish, a place to pause. A simple desk light imagined for the corner you call your own.</p>
+          <p class="description">A terracotta-colored desk lamp with a rounded shade, a slender stem and a circular base.</p>
           <div class="finish"><span class="swatch" aria-hidden="true"></span><span>Finish: clay</span></div>
           <button class="product-button" type="button" id="preview-button">Preview this item <span aria-hidden="true">↗</span></button>
           <p class="demo-note">没有结账，点按钮也不会下单。</p>
@@ -233,11 +233,11 @@
       </article>
     </section>
 
-    <p class="bug-hint" id="bug-hint">原来的卡片是 960px 宽。在手机上，请左右滑动预览才能看到说明。点 After 就会改过来。</p>
+    <p class="bug-hint" id="bug-hint">这张卡片固定为 960px 宽。向右滑动预览可以看到说明和按钮，也可以点 After 把它们收回屏幕内。</p>
     <section class="explanation" id="notes" aria-labelledby="fix-title">
       <h2 id="fix-title">改了什么</h2>
       <p class="scope-label">只改了排版</p>
-      <p>改前卡片是固定的桌面宽度。改后用可以伸缩的两列网格，屏幕变窄时图片和说明改成上下排列，文字、插画和按钮都会留在可见区域内。</p>
+      <p>改前，图片和说明并排占着 960px。改后，窗口宽度不超过 760px 时，说明和按钮会挪到图片下面。</p>
     </section>
   </main>
 
